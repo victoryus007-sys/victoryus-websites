@@ -490,7 +490,7 @@ button,.btn-primary,.nav-cta,.story-button,.submit-btn,.newsletter-form button,.
  </div>
  <div class="wrap footer-bottom"><span>© 2026 VICTORYUS. TODOS OS DIREITOS RESERVADOS.</span><a href="#inicio">VOLTAR AO TOPO ↑</a><span>MAKE YOUR MARK. MAKE IT HEARD.</span></div>
 </footer>
-<div class="sheet-backdrop" id="sheetBackdrop"></div><aside class="booking-sheet" id="bookingSheet" aria-hidden="true"><div class="sheet-top"><span>VAMOS CONVERSAR</span><button class="sheet-close" id="sheetClose" aria-label="Fechar">×</button></div><h2>Let’s set up a conversation.</h2><p>Choose a preferred date and leave your contact details in the form. The VICTORYUS team will follow up with you.</p><label class="field"><span>PREFERRED DATE</span><input type="date" id="sheetDate"></label><div class="sheet-actions"><button id="useDate">Use this date</button><button id="closeSheet">Close</button></div></aside>
+<div class="sheet-backdrop" id="sheetBackdrop"></div><aside class="booking-sheet" id="bookingSheet" aria-hidden="true"><div class="sheet-top"><span>VAMOS CONVERSAR</span><button class="sheet-close" id="sheetFechar" aria-label="Fechar">×</button></div><h2>Let’s set up a conversation.</h2><p>Choose a preferred date and leave your contact details in the form. The VICTORYUS team will follow up with you.</p><label class="field"><span>DATA PREFERENCIAL</span><input type="date" id="sheetDate"></label><div class="sheet-actions"><button id="useDate">Use this date</button><button id="closeSheet">Fechar</button></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -673,7 +673,7 @@ $$('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dat
 // Side booking panel and date picker synced with the main enquiry form.
 const sheet=$('#bookingSheet'),backdrop=$('#sheetBackdrop'),openSheet=()=>{sheet.classList.add('open');backdrop.classList.add('open');sheet.setAttribute('aria-hidden','false')},closeSheet=()=>{sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true')};$('#openBooking').addEventListener('click',e=>{e.preventDefault();openSheet()});
 $$('a[href="#contacto"]').forEach(a=>a.addEventListener('contextmenu',e=>e.preventDefault()));
-$('#sheetClose').addEventListener('click',closeSheet);$('#closeSheet').addEventListener('click',closeSheet);backdrop.addEventListener('click',closeSheet);
+$('#sheetFechar').addEventListener('click',closeSheet);$('#closeSheet').addEventListener('click',closeSheet);backdrop.addEventListener('click',closeSheet);
 $('#useDate').addEventListener('click',()=>{const v=$('#sheetDate').value;if(!v){toast('Por favor, selecciona primeiro uma data.');return}$('#preferred-date').value=v;closeSheet();$('#contacto').scrollIntoView({behavior:'smooth'});toast('Date added to the form.')});
 const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('#preferred-date').min=today;$('#sheetDate').min=today;
 
