@@ -432,6 +432,26 @@ button,.btn-primary,.nav-cta,.story-button,.submit-btn,.newsletter-form button,.
 @media(max-width:560px){.victory-pillars .trust-row{grid-template-columns:1fr 1fr;gap:18px 12px}.victory-pillars .trust-row article{justify-content:flex-start;align-items:center}.victory-pillars .pillar-icon{width:42px;height:42px;flex:0 0 42px}.victory-pillars .trust-row strong{font-size:12px}.victory-pillars .trust-row small{font-size:10px}.feature-story .story-copy{padding:30px 24px;min-height:300px}.feature-story .story-art.story-icon-stage{min-height:280px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.reveal-ready .reveal-item{opacity:1;transform:none;filter:none}}
 
+
+/* Final refinements: compact footer, text-only CTA and branded second-screen texture. */
+.footer{padding:30px 0 12px}
+.footer-main{gap:clamp(18px,2.6vw,38px);padding-bottom:20px}
+.footer-brand>p{margin:12px 0 12px;line-height:1.65}
+.footer-column{gap:8px}
+.footer-column h3{margin:3px 0 9px}
+.footer-column>a{margin:5px 0;line-height:1.45}
+.footer-location{padding:0 0 9px;margin-bottom:9px}
+.footer-last>p{margin:4px 0 10px}
+.footer-cta{display:inline-flex;align-items:center;gap:7px;padding:0!important;margin-top:5px;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;color:#173451;font-size:10px;font-weight:800;text-decoration:underline;text-decoration-color:#aab8c5;text-underline-offset:5px}
+.footer-cta:hover{transform:translateX(3px)!important;box-shadow:none!important;color:#a36b2b}
+.footer-bottom{padding-top:12px}
+.feature-story{position:relative;isolation:isolate;overflow:hidden}
+.feature-story:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.8;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px),radial-gradient(circle at 14% 24%,#e0a24a55 0 1px,transparent 2px),radial-gradient(circle at 76% 31%,#ffffff38 0 1px,transparent 2px),radial-gradient(circle at 62% 78%,#e0a24a3d 0 1px,transparent 2px),radial-gradient(circle at 88% 82%,#ffffff30 0 1px,transparent 2px);background-size:54px 54px,54px 54px,190px 170px,230px 190px,260px 220px,210px 180px}
+.feature-story .story-art.story-icon-stage{background:radial-gradient(ellipse at 50% 50%,#254665 0%,#173451 42%,#10243e 78%)}
+.victory-pillars .pillar-icon{flex:0 0 48px}
+@media(max-width:900px){.footer-main{row-gap:22px}}
+@media(max-width:650px){.footer{padding:25px 0 12px}.footer-main{gap:20px 16px;padding-bottom:16px}.footer-brand>p{margin:10px 0}.footer-column{gap:6px}.footer-column h3{margin-bottom:7px}.footer-column>a{margin:3px 0}.footer-bottom{padding-top:10px}}
+
 </style>
 </head>
 <body>
@@ -451,7 +471,7 @@ button,.btn-primary,.nav-cta,.story-button,.submit-btn,.newsletter-form button,.
   <div class="footer-brand"><a class="logo" href="#inicio" aria-label="VICTORYUS início"><img src="/assets/victoryus_branco_transparente_en.png" alt="VICTORYUS"></a><p>Estratégia, criatividade e experiências digitais para marcas com ambição.</p><p class="footer-hours">Luanda, Angola · Atendimento mediante agendamento</p><a class="footer-phone" href="tel:+244941530455">+244 941 530 455</a><a class="footer-email" href="mailto:victoryus007@gmail.com">victoryus007@gmail.com</a><div class="footer-social"><a href="https://wa.me/244941530455" aria-label="WhatsApp">wa</a><a href="mailto:victoryus007@gmail.com" aria-label="Email">✉</a><a href="#contacto" aria-label="Contactos">↗</a></div></div>
   <div class="footer-column"><h3>Institucional</h3><a href="#inicio">Página inicial</a><a href="/sobre.html">Sobre a VICTORYUS</a><a href="/politica-de-privacidade.html">Privacidade</a></div>
   <div class="footer-column"><h3>Outros links</h3><a href="#servicos">Serviços</a><a href="/portfolio.html">Portefólio</a><a href="#contacto">Contactos</a><a href="#portfolio">Projectos demonstrativos</a></div>
-  <div class="footer-column footer-last"><h3>Onde nos encontrar</h3><div class="footer-location"><span>⌖</span><p><strong>LUANDA, ANGOLA</strong><small>Operação independente com projectos locais e internacionais.</small></p></div><div class="footer-location"><span>↗</span><p><strong>CONTACTO DIRECTO</strong><small>WhatsApp, telefone e email para novos projectos.</small></p></div><a class="footer-cta" href="#contacto">Falar sobre o projecto ↗</a></div>
+  <div class="footer-column footer-last"><h3>Onde nos encontrar</h3><div class="footer-location"><span>⌖</span><p><strong>LUANDA, ANGOLA</strong><small>Operação independente com projectos locais e internacionais.</small></p></div><div class="footer-location"><span>↗</span><p><strong>CONTACTO DIRECTO</strong><small>WhatsApp, telefone e email para novos projectos.</small></p></div><a class="footer-cta" href="#contacto">Falar sobre o projecto <span aria-hidden="true">↗</span></a></div>
  </div>
  <div class="wrap footer-bottom"><span>© 2026 VICTORYUS. TODOS OS DIREITOS RESERVADOS.</span><a href="#inicio">VOLTAR AO TOPO ↑</a><span>MAKE YOUR MARK. MAKE IT HEARD.</span></div>
 </footer>
