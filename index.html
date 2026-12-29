@@ -178,7 +178,12 @@ if(intro){
   else introVideo.addEventListener('canplay',startIntro,{once:true});
  }
 }
-// Language control: Portuguese is the default; switch to English with the PT/EN button.\nconst langToggle=$("#langToggle");let siteLanguage="pt";\nconst enCopy={navServices:"Services",navWork:"Portfolio",navAbout:"About",navApproach:"Process",navContact:"Let’s talk ↗",heroKicker:"INDEPENDENT AGENCY · LUANDA, ANGOLA",heroLede:"Strategy, creativity, marketing and digital development for brands ready to grow in Angola and around the world."};\nconst ptCopy={navServices:"Serviços",navWork:"Portefólio",navAbout:"Sobre",navApproach:"Método",navContact:"Falar connosco ↗",heroKicker:"AGÊNCIA INDEPENDENTE · LUANDA, ANGOLA",heroLede:"Estratégia, criatividade, marketing e desenvolvimento digital para marcas que querem crescer em Angola e no mundo."};\nfunction setSiteLanguage(lang){siteLanguage=lang;document.documentElement.lang=lang==="pt"?"pt-AO":"en";document.querySelectorAll("[data-lang-key]").forEach(el=>{const k=el.dataset.langKey;el.textContent=(lang==="pt"?ptCopy:enCopy)[k]||el.textContent});langToggle.textContent=lang==="pt"?"EN":"PT";langToggle.setAttribute("aria-label",lang==="pt"?"Switch to English":"Mudar para português")}\nlangToggle.addEventListener("click",()=>setSiteLanguage(siteLanguage==="pt"?"en":"pt"));
+// Language control: Portuguese is the default; switch to English with the PT/EN button.
+const langToggle=$("#langToggle");let siteLanguage="pt";
+const enCopy={navServices:"Services",navWork:"Portfolio",navAbout:"About",navApproach:"Process",navContact:"Let’s talk ↗",heroKicker:"INDEPENDENT AGENCY · LUANDA, ANGOLA",heroLede:"Strategy, creativity, marketing and digital development for brands ready to grow in Angola and around the world."};
+const ptCopy={navServices:"Serviços",navWork:"Portefólio",navAbout:"Sobre",navApproach:"Método",navContact:"Falar connosco ↗",heroKicker:"AGÊNCIA INDEPENDENTE · LUANDA, ANGOLA",heroLede:"Estratégia, criatividade, marketing e desenvolvimento digital para marcas que querem crescer em Angola e no mundo."};
+function setSiteLanguage(lang){siteLanguage=lang;document.documentElement.lang=lang==="pt"?"pt-AO":"en";document.querySelectorAll("[data-lang-key]").forEach(el=>{const k=el.dataset.langKey;el.textContent=(lang==="pt"?ptCopy:enCopy)[k]||el.textContent});langToggle.textContent=lang==="pt"?"EN":"PT";langToggle.setAttribute("aria-label",lang==="pt"?"Switch to English":"Mudar para português")}
+langToggle.addEventListener("click",()=>setSiteLanguage(siteLanguage==="pt"?"en":"pt"));
 const fullLanguageCopy={
  en:{
  ".trust-row span:nth-of-type(1)":"STRATEGY",".trust-row strong:nth-of-type(1)":"Clarity to grow.",".trust-row span:nth-of-type(2)":"CREATIVITY",".trust-row strong:nth-of-type(2)":"Ideas that stay.",".trust-row span:nth-of-type(3)":"TECHNOLOGY",".trust-row strong:nth-of-type(3)":"Impact with purpose.",
@@ -228,7 +233,9 @@ const fullLanguageCopy={
 const baseSetLanguage=setSiteLanguage;
 setSiteLanguage=function(lang){baseSetLanguage(lang);const copy=fullLanguageCopy[lang];Object.entries(copy).forEach(([selector,value])=>{const el=document.querySelector(selector);if(el)el.innerHTML=value});};
 setSiteLanguage("pt");
-\n$("#navLinks a:nth-child(1)").dataset.langKey="navServices";$("#navLinks a:nth-child(2)").dataset.langKey="navWork";$("#navLinks a:nth-child(3)").dataset.langKey="navAbout";$("#navLinks a:nth-child(4)").dataset.langKey="navApproach";$("#navLinks .nav-cta").dataset.langKey="navContact";$(".hero-kicker").dataset.langKey="heroKicker";$(".hero-lede").dataset.langKey="heroLede";\n// Premium typewriter rotation for the hero headline.
+
+$("#navLinks a:nth-child(1)").dataset.langKey="navServices";$("#navLinks a:nth-child(2)").dataset.langKey="navWork";$("#navLinks a:nth-child(3)").dataset.langKey="navAbout";$("#navLinks a:nth-child(4)").dataset.langKey="navApproach";$("#navLinks .nav-cta").dataset.langKey="navContact";$(".hero-kicker").dataset.langKey="heroKicker";$(".hero-lede").dataset.langKey="heroLede";
+// Premium typewriter rotation for the hero headline.
 const headline=$('#typedHeadline');
 if(headline&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
  const phrases=['matter.','stand out.','lead.','inspire.'];
