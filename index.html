@@ -141,7 +141,7 @@
 <div class="sheet-backdrop" id="sheetBackdrop"></div><aside class="booking-sheet" id="bookingSheet" aria-hidden="true"><div class="sheet-top"><span>LET'S TALK BUSINESS</span><button class="sheet-close" id="sheetClose" aria-label="Close">×</button></div><h2>Let’s set up a conversation.</h2><p>Choose a preferred date and leave your contact details in the form. The VICTORYUS team will follow up with you.</p><label class="field"><span>PREFERRED DATE</span><input type="date" id="sheetDate"></label><div class="sheet-actions"><button id="useDate">Use this date</button><button id="closeSheet">Close</button></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // One-time brand intro per browser session. The overlay fades away automatically at video end.
 const intro=$('#introScreen'),introVideo=$('#introMotion');
 let introFinished=false;
