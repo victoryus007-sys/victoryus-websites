@@ -651,7 +651,7 @@ const refreshedCopy={
   ".footer-column:nth-child(2) h3":"Institutional",".footer-column:nth-child(2) a:nth-of-type(1)":"Home",".footer-column:nth-child(2) a:nth-of-type(2)":"About VICTORYUS",".footer-column:nth-child(2) a:nth-of-type(3)":"Our approach",".footer-column:nth-child(2) a:nth-of-type(4)":"Privacy",
   ".footer-column:nth-child(3) h3":"Explore",".footer-column:nth-child(3) a:nth-of-type(1)":"Services",".footer-column:nth-child(3) a:nth-of-type(2)":"Portfolio",".footer-column:nth-child(3) a:nth-of-type(3)":"Contact",".footer-column:nth-child(3) a:nth-of-type(4)":"Demonstration projects",
   ".footer-column.footer-last h3":"Find us",".footer-cta":"Discuss your project ↗",
-  ".footer-bottom a":"BACK TO TOP ↑"
+  ".footer-bottom a":"BACK TO TOP ↑",".booking-sheet h2":"Let’s talk.",".booking-sheet>p":"Choose your preferred date, then complete the contact form. VICTORYUS will review your enquiry and follow up.","#useDate":"Use this date","#closeSheet":"Close"
  },
  pt:{
   ".hero-lede":"Construímos marcas, experiências digitais e campanhas que transformam ambição em crescimento — em Angola e no mundo.",
@@ -675,7 +675,7 @@ const refreshedCopy={
   ".footer-column:nth-child(2) h3":"Institucional",".footer-column:nth-child(2) a:nth-of-type(1)":"Página inicial",".footer-column:nth-child(2) a:nth-of-type(2)":"Sobre a VICTORYUS",".footer-column:nth-child(2) a:nth-of-type(3)":"O nosso método",".footer-column:nth-child(2) a:nth-of-type(4)":"Privacidade",
   ".footer-column:nth-child(3) h3":"Outros links",".footer-column:nth-child(3) a:nth-of-type(1)":"Serviços",".footer-column:nth-child(3) a:nth-of-type(2)":"Portefólio",".footer-column:nth-child(3) a:nth-of-type(3)":"Contactos",".footer-column:nth-child(3) a:nth-of-type(4)":"Projectos demonstrativos",
   ".footer-column.footer-last h3":"Onde nos encontrar",".footer-cta":"Falar sobre o projecto ↗",
-  ".footer-bottom a":"VOLTAR AO TOPO ↑"
+  ".footer-bottom a":"VOLTAR AO TOPO ↑",".booking-sheet h2":"Vamos conversar.",".booking-sheet>p":"Escolhe a tua data preferencial e completa o formulário de contacto. A VICTORYUS analisará o teu pedido e dará seguimento.","#useDate":"Usar esta data","#closeSheet":"Fechar"
  }
 };
 setSiteLanguage=function(lang){legacyLanguageSetter(lang);Object.entries(refreshedCopy[lang]).forEach(([selector,value])=>{const el=document.querySelector(selector);if(el){if(selector.includes("newsletter-form input"))el.placeholder=lang==="en"?"Your email":"O teu email";else el.innerHTML=value;}});};
@@ -708,12 +708,12 @@ const menu=$('#menuToggle'),nav=$('#navLinks');
 menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu');});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
-$$('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;$$('.filter-btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));$$('.project-card').forEach(card=>{card.hidden=f!=='all'&&!card.dataset.category.split(' ').includes(f)});toast(f==='all'?'A mostrar todos os projectos.':f==='web'?'A mostrar projectos digitais.':'A mostrar conceitos criativos.')}));
+$$('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;$$('.filter-btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));$$('.project-card').forEach(card=>{card.hidden=f!=='all'&&!card.dataset.category.split(' ').includes(f)});toast(siteLanguage==='pt'?(f==='all'?'A mostrar todos os projectos.':f==='web'?'A mostrar projectos digitais.':'A mostrar conceitos criativos.'):(f==='all'?'Showing all projects.':f==='web'?'Showing digital projects.':'Showing creative concepts.'))}));
 // Side booking panel and date picker synced with the main enquiry form.
 const sheet=$('#bookingSheet'),backdrop=$('#sheetBackdrop'),openSheet=()=>{sheet.classList.add('open');backdrop.classList.add('open');sheet.setAttribute('aria-hidden','false')},closeSheet=()=>{sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true')};$('#openBooking').addEventListener('click',e=>{e.preventDefault();openSheet()});
 $$('a[href="#contacto"]').forEach(a=>a.addEventListener('contextmenu',e=>e.preventDefault()));
 $('#sheetFechar').addEventListener('click',closeSheet);$('#closeSheet').addEventListener('click',closeSheet);backdrop.addEventListener('click',closeSheet);
-$('#useDate').addEventListener('click',()=>{const v=$('#sheetDate').value;if(!v){toast('Por favor, selecciona primeiro uma data.');return}$('#preferred-date').value=v;closeSheet();$('#contacto').scrollIntoView({behavior:'smooth'});toast('Data adicionada ao formulário.')});
+$('#useDate').addEventListener('click',()=>{const v=$('#sheetDate').value;if(!v){toast(siteLanguage==='pt'?'Por favor, selecciona primeiro uma data.':'Please select a date first.');return}$('#preferred-date').value=v;closeSheet();$('#contacto').scrollIntoView({behavior:'smooth'});toast(siteLanguage==='pt'?'Data adicionada ao formulário.':'Date added to the form.')});
 const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('#preferred-date').min=today;$('#sheetDate').min=today;
 
  // Scroll reveal with reduced-motion support.
