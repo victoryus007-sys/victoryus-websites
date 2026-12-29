@@ -141,19 +141,41 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// One-time brand intro per browser session. The overlay fades away automatically at video end.
+// Reliable intro: never allow the video overlay to trap the visitor.
 const intro=$('#introScreen'),introVideo=$('#introMotion');
-let introFinished=false;
-const finishIntro=()=>{if(!intro||introFinished)return;introFinished=true;intro.classList.add('is-hidden');try{sessionStorage.setItem('victoryus-intro-seen','1')}catch(e){};window.setTimeout(()=>intro.remove(),1000)};
+let introFinished=false,introFailsafe=null;
+const finishIntro=()=>{
+ if(!intro||introFinished)return;
+ introFinished=true;
+ if(introFailsafe)window.clearTimeout(introFailsafe);
+ intro.classList.add('is-hidden');
+ try{sessionStorage.setItem('victoryus-intro-seen','1')}catch(e){}
+ window.setTimeout(()=>{if(intro.isConnected)intro.remove()},1000);
+};
 if(intro){
  let seen=false;
  try{seen=sessionStorage.getItem('victoryus-intro-seen')==='1'}catch(e){}
- if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove()}
- else{
+ if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!introVideo){
+  intro.remove();
+ }else{
+  // Absolute safety net, including stalled downloads and browsers that never fire "ended".
+  introFailsafe=window.setTimeout(finishIntro,9000);
+  introVideo.muted=true;
+  introVideo.playsInline=true;
   introVideo.addEventListener('ended',finishIntro,{once:true});
-  introVideo.addEventListener('timeupdate',()=>{if(Number.isFinite(introVideo.duration)&&introVideo.duration>0&&introVideo.currentTime>=introVideo.duration-0.15)finishIntro()});
   introVideo.addEventListener('error',finishIntro,{once:true});
-  introVideo.play().catch(finishIntro);
+  introVideo.addEventListener('abort',finishIntro,{once:true});
+  introVideo.addEventListener('stalled',finishIntro,{once:true});
+  introVideo.addEventListener('timeupdate',()=>{
+   if(Number.isFinite(introVideo.duration)&&introVideo.duration>0&&introVideo.currentTime>=introVideo.duration-0.2)finishIntro();
+  });
+  const startIntro=()=>{
+   if(introFinished)return;
+   const playback=introVideo.play();
+   if(playback&&typeof playback.catch==='function')playback.catch(finishIntro);
+  };
+  if(introVideo.readyState>=2)startIntro();
+  else introVideo.addEventListener('canplay',startIntro,{once:true});
  }
 }
 // Language control: Portuguese is the default; switch to English with the PT/EN button.\nconst langToggle=$("#langToggle");let siteLanguage="pt";\nconst enCopy={navServices:"Services",navWork:"Portfolio",navAbout:"About",navApproach:"Process",navContact:"Let’s talk ↗",heroKicker:"INDEPENDENT AGENCY · LUANDA, ANGOLA",heroLede:"Strategy, creativity, marketing and digital development for brands ready to grow in Angola and around the world."};\nconst ptCopy={navServices:"Serviços",navWork:"Portefólio",navAbout:"Sobre",navApproach:"Método",navContact:"Falar connosco ↗",heroKicker:"AGÊNCIA INDEPENDENTE · LUANDA, ANGOLA",heroLede:"Estratégia, criatividade, marketing e desenvolvimento digital para marcas que querem crescer em Angola e no mundo."};\nfunction setSiteLanguage(lang){siteLanguage=lang;document.documentElement.lang=lang==="pt"?"pt-AO":"en";document.querySelectorAll("[data-lang-key]").forEach(el=>{const k=el.dataset.langKey;el.textContent=(lang==="pt"?ptCopy:enCopy)[k]||el.textContent});langToggle.textContent=lang==="pt"?"EN":"PT";langToggle.setAttribute("aria-label",lang==="pt"?"Switch to English":"Mudar para português")}\nlangToggle.addEventListener("click",()=>setSiteLanguage(siteLanguage==="pt"?"en":"pt"));
