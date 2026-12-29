@@ -255,7 +255,7 @@ body{background:var(--paper);color:var(--graphite)}
 .footer-cta{color:#704d60;border-color:#b796a8}
 .footer-bottom{border-color:#d5bdca;color:#806b78}
 .footer-bottom a{color:#704d60}
-@media(max-width:900px){.story-grid{gap:20px}.service-grid,.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card:last-child,.blog-card:last-child{grid-column:1/-1}.footer-main{grid-template-columns:1.2fr 1fr 1fr}.footer-last{grid-column:1/-1}.newsletter-inner{grid-template-columns:1fr}.hero-aside{grid-column:8/span 5;min-height:320px}}
+@media(max-width:900px){.story-grid{gap:20px}.service-grid,.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card:last-child,.blog-card:last-child{grid-column:1/-1}.footer-main{grid-template-columns:1.2fr 1fr 1fr}.footer-last{grid-column:1/-1}.newsletter-inner{grid-template-columns:1fr}.hero-aside{grid-column:6/span 3;min-height:320px}}
 @media(max-width:650px){.hero{min-height:760px;padding:115px 0 90px}.hero-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-copy{grid-column:1/span 4}.hero-aside{grid-column:2/span 3;min-height:235px;margin-top:28px}.hero h1{font-size:clamp(48px,13vw,72px)}.hero-bottom{display:none}.trust-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.trust-row article strong{font-size:12px}.trust-row article small{font-size:10px}.story-grid{grid-template-columns:1fr}.story-art{min-height:300px}.service-grid,.blog-grid{grid-template-columns:1fr}.service-card:last-child,.blog-card:last-child{grid-column:auto}.service-image{height:220px}.newsletter-inner{gap:24px}.newsletter-form{flex-direction:column;align-items:stretch}.newsletter-form button{width:100%}.testimonial-note{padding:26px 20px}.centered-heading h2{font-size:36px}.footer-main{grid-template-columns:1fr 1fr}.footer-brand,.footer-last{grid-column:1/-1}.footer-bottom{flex-direction:column;align-items:flex-start}.about{grid-template-columns:1fr}.about-image{border-radius:0}.contact-intro,.contact-form{grid-column:1/span 4}}
 
 </style>
@@ -380,6 +380,62 @@ const fullLanguageCopy={
 const baseSetLanguage=setSiteLanguage;
 setSiteLanguage=function(lang){baseSetLanguage(lang);const copy=fullLanguageCopy[lang];Object.entries(copy).forEach(([selector,value])=>{const el=document.querySelector(selector);if(el)el.innerHTML=value});};
 setSiteLanguage("pt");
+
+/* Language copy for the refreshed sections; keeps PT as the default. */
+const legacyLanguageSetter=setSiteLanguage;
+const refreshedCopy={
+ en:{
+  ".hero-lede":"We build brands, digital experiences and campaigns that turn ambition into growth — in Angola and around the world.",
+  ".hero-actions .btn-primary":"Create impact <b>↗</b>",".hero-actions .text-link":"View projects",
+  ".trust-row article:nth-child(1) .pillar-icon":"✳",".trust-row article:nth-child(1) strong":"Strategy",".trust-row article:nth-child(1) small":"Direction for growth.",
+  ".trust-row article:nth-child(2) .pillar-icon":"◇",".trust-row article:nth-child(2) strong":"Creativity",".trust-row article:nth-child(2) small":"Ideas that stand apart.",
+  ".trust-row article:nth-child(3) .pillar-icon":"◎",".trust-row article:nth-child(3) strong":"Experience",".trust-row article:nth-child(3) small":"Digital with purpose.",
+  ".trust-row article:nth-child(4) .pillar-icon":"↗",".trust-row article:nth-child(4) strong":"Results",".trust-row article:nth-child(4) small":"Impact that evolves.",
+  ".story-copy .eyebrow":"OUR VISION",".story-copy h2":"Being present is not enough. You have to <em>make a mark.</em>",".story-copy p":"We unite strategy, creativity and technology to transform how brands present themselves, communicate and grow.",".story-button":"Discover VICTORYUS <b>↗</b>",
+  ".services .section-heading .eyebrow":"WHAT WE DO",".services .section-heading h2":"Our services",".services .section-heading p":"Strategy and execution for brands that want to grow with clarity, consistency and personality.",
+  ".service-card:nth-child(1) .num":"01 / BRANDING",".service-card:nth-child(1) h3":"Brand strategy and identity",".service-card:nth-child(1) p":"Positioning, visual and verbal identity to build recognisable, relevant brands.",".service-card:nth-child(1) .service-link":"Explore service <b>›</b>",
+  ".service-card:nth-child(2) .num":"02 / GROWTH",".service-card:nth-child(2) h3":"Digital marketing and growth",".service-card:nth-child(2) p":"Campaigns, content and digital strategies designed for visibility, acquisition and results.",".service-card:nth-child(2) .service-link":"Explore service <b>›</b>",
+  ".service-card:nth-child(3) .num":"03 / DIGITAL",".service-card:nth-child(3) h3":"Websites and digital experiences",".service-card:nth-child(3) p":"Websites, landing pages and digital solutions that are functional, fast and ready to evolve.",".service-card:nth-child(3) .service-link":"Explore service <b>›</b>",
+  ".newsletter-inner .eyebrow":"VICTORYUS / INSIGHTS",".newsletter-inner h2":"Ideas worth<br>taking further.",".newsletter-inner p":"Get perspectives, updates and inspiration to move your brand forward.",".newsletter-form input":"Your email",".newsletter-form button":"Subscribe <b>↗</b>",
+  ".testimonials .section-heading .eyebrow":"RELATIONSHIPS THAT BUILD",".testimonials .section-heading h2":"What we want people to say<br>about the experience.",".testimonials .section-heading p":"Trust is built through clarity, collaboration and attention to every detail.",".testimonial-note p":"Every project is an opportunity to create something relevant — with thought, intention and commitment to the outcome.",".testimonial-note small":"THE VICTORYUS COMMITMENT",
+  ".blog-section .section-heading .eyebrow":"IDEAS IN MOTION",".blog-section .section-heading h2":"Insights, trends and updates",".blog-section .section-heading p":"Perspectives on brands, creativity and the digital world.",
+  ".blog-card:nth-child(1) .blog-tag":"INSIGHT",".blog-card:nth-child(1) h3":"A strong brand starts long before the logo",".blog-card:nth-child(1) p":"Positioning shapes perception, guides decisions and brings consistency to every touchpoint.",".blog-card:nth-child(1) a":"Keep reading <b>›</b>",
+  ".blog-card:nth-child(2) .blog-tag":"STRATEGY",".blog-card:nth-child(2) h3":"The value of communicating with intention",".blog-card:nth-child(2) p":"More content does not always mean more impact. The difference lies in the message and consistency.",".blog-card:nth-child(2) a":"Keep reading <b>›</b>",
+  ".blog-card:nth-child(3) .blog-tag":"DIGITAL",".blog-card:nth-child(3) h3":"Your digital experience is part of your brand",".blog-card:nth-child(3) p":"A clear, fast and useful website turns a first visit into a real opportunity.",".blog-card:nth-child(3) a":"Keep reading <b>›</b>",
+  ".footer-brand>p":"Strategy, creativity and digital experiences for ambitious brands.",".footer-hours":"Luanda, Angola · By appointment",
+  ".footer-column:nth-child(2) h3":"Institutional",".footer-column:nth-child(2) a:nth-of-type(1)":"Home",".footer-column:nth-child(2) a:nth-of-type(2)":"About VICTORYUS",".footer-column:nth-child(2) a:nth-of-type(3)":"Our approach",".footer-column:nth-child(2) a:nth-of-type(4)":"Privacy",
+  ".footer-column:nth-child(3) h3":"Explore",".footer-column:nth-child(3) a:nth-of-type(1)":"Services",".footer-column:nth-child(3) a:nth-of-type(2)":"Portfolio",".footer-column:nth-child(3) a:nth-of-type(3)":"Contact",".footer-column:nth-child(3) a:nth-of-type(4)":"Demonstration projects",
+  ".footer-column.footer-last h3":"Find us",".footer-cta":"Discuss your project ↗",
+  ".footer-bottom a":"BACK TO TOP ↑"
+ },
+ pt:{
+  ".hero-lede":"Construímos marcas, experiências digitais e campanhas que transformam ambição em crescimento — em Angola e no mundo.",
+  ".hero-actions .btn-primary":"Vamos criar impacto <b>↗</b>",".hero-actions .text-link":"Ver projectos",
+  ".trust-row article:nth-child(1) .pillar-icon":"✳",".trust-row article:nth-child(1) strong":"Estratégia",".trust-row article:nth-child(1) small":"Direcção para crescer.",
+  ".trust-row article:nth-child(2) .pillar-icon":"◇",".trust-row article:nth-child(2) strong":"Criatividade",".trust-row article:nth-child(2) small":"Ideias que distinguem.",
+  ".trust-row article:nth-child(3) .pillar-icon":"◎",".trust-row article:nth-child(3) strong":"Experiência",".trust-row article:nth-child(3) small":"Digital com intenção.",
+  ".trust-row article:nth-child(4) .pillar-icon":"↗",".trust-row article:nth-child(4) strong":"Resultados",".trust-row article:nth-child(4) small":"Impacto que evolui.",
+  ".story-copy .eyebrow":"A NOSSA VISÃO",".story-copy h2":"Não basta estar presente. É preciso <em>marcar presença.</em>",".story-copy p":"Unimos estratégia, criatividade e tecnologia para transformar a forma como as marcas se apresentam, comunicam e crescem.",".story-button":"Conhece a VICTORYUS <b>↗</b>",
+  ".services .section-heading .eyebrow":"O QUE FAZEMOS",".services .section-heading h2":"Os nossos serviços",".services .section-heading p":"Estratégia e execução para marcas que querem crescer com clareza, consistência e personalidade.",
+  ".service-card:nth-child(1) .num":"01 / BRANDING",".service-card:nth-child(1) h3":"Estratégia e identidade de marca",".service-card:nth-child(1) p":"Posicionamento, identidade visual e verbal para construir marcas reconhecíveis e relevantes.",".service-card:nth-child(1) .service-link":"Explorar serviço <b>›</b>",
+  ".service-card:nth-child(2) .num":"02 / GROWTH",".service-card:nth-child(2) h3":"Marketing e crescimento digital",".service-card:nth-child(2) p":"Campanhas, conteúdos e estratégias digitais orientadas para visibilidade, aquisição e resultados.",".service-card:nth-child(2) .service-link":"Explorar serviço <b>›</b>",
+  ".service-card:nth-child(3) .num":"03 / DIGITAL",".service-card:nth-child(3) h3":"Websites e experiências digitais",".service-card:nth-child(3) p":"Websites, landing pages e soluções digitais funcionais, rápidas e preparadas para evoluir.",".service-card:nth-child(3) .service-link":"Explorar serviço <b>›</b>",
+  ".newsletter-inner .eyebrow":"VICTORYUS / INSIGHTS",".newsletter-inner h2":"Ideias que merecem<br>chegar mais longe.",".newsletter-inner p":"Recebe perspectivas, novidades e inspiração para fazer a tua marca avançar.",".newsletter-form button":"Subscrever <b>↗</b>",
+  ".testimonials .section-heading .eyebrow":"RELAÇÕES QUE CONSTROEM",".testimonials .section-heading h2":"O que queremos que digam<br>da experiência.",".testimonials .section-heading p":"A confiança constrói-se com clareza, colaboração e atenção a cada detalhe.",".testimonial-note p":"Cada projecto é uma oportunidade para criar algo relevante — com pensamento, intenção e compromisso com o resultado.",".testimonial-note small":"O COMPROMISSO VICTORYUS",
+  ".blog-section .section-heading .eyebrow":"IDEIAS EM MOVIMENTO",".blog-section .section-heading h2":"Notas, tendências e novidades",".blog-section .section-heading p":"Perspectivas sobre marcas, criatividade e o universo digital.",
+  ".blog-card:nth-child(1) .blog-tag":"INSIGHT",".blog-card:nth-child(1) h3":"Uma marca forte começa muito antes do logótipo",".blog-card:nth-child(1) p":"O posicionamento define a percepção, orienta decisões e dá coerência a cada ponto de contacto.",".blog-card:nth-child(1) a":"Continuar a ler <b>›</b>",
+  ".blog-card:nth-child(2) .blog-tag":"ESTRATÉGIA",".blog-card:nth-child(2) h3":"O valor de comunicar com intenção",".blog-card:nth-child(2) p":"Mais conteúdo não significa mais impacto. A diferença está na mensagem e na consistência.",".blog-card:nth-child(2) a":"Continuar a ler <b>›</b>",
+  ".blog-card:nth-child(3) .blog-tag":"DIGITAL",".blog-card:nth-child(3) h3":"A experiência digital também é a tua marca",".blog-card:nth-child(3) p":"Um website claro, rápido e útil transforma a primeira visita numa oportunidade real.",".blog-card:nth-child(3) a":"Continuar a ler <b>›</b>",
+  ".footer-brand>p":"Estratégia, criatividade e experiências digitais para marcas com ambição.",".footer-hours":"Luanda, Angola · Atendimento mediante agendamento",
+  ".footer-column:nth-child(2) h3":"Institucional",".footer-column:nth-child(2) a:nth-of-type(1)":"Página inicial",".footer-column:nth-child(2) a:nth-of-type(2)":"Sobre a VICTORYUS",".footer-column:nth-child(2) a:nth-of-type(3)":"O nosso método",".footer-column:nth-child(2) a:nth-of-type(4)":"Privacidade",
+  ".footer-column:nth-child(3) h3":"Outros links",".footer-column:nth-child(3) a:nth-of-type(1)":"Serviços",".footer-column:nth-child(3) a:nth-of-type(2)":"Portefólio",".footer-column:nth-child(3) a:nth-of-type(3)":"Contactos",".footer-column:nth-child(3) a:nth-of-type(4)":"Projectos demonstrativos",
+  ".footer-column.footer-last h3":"Onde nos encontrar",".footer-cta":"Falar sobre o projecto ↗",
+  ".footer-bottom a":"VOLTAR AO TOPO ↑"
+ }
+};
+setSiteLanguage=function(lang){legacyLanguageSetter(lang);Object.entries(refreshedCopy[lang]).forEach(([selector,value])=>{const el=document.querySelector(selector);if(el){if(selector.includes("newsletter-form input"))el.placeholder=lang==="en"?"Your email":"O teu email";else el.innerHTML=value;}});};
+setSiteLanguage("pt");
+
 
 $("#navLinks a:nth-child(1)").dataset.langKey="navServices";$("#navLinks a:nth-child(2)").dataset.langKey="navWork";$("#navLinks a:nth-child(3)").dataset.langKey="navAbout";$("#navLinks a:nth-child(4)").dataset.langKey="navApproach";$("#navLinks .nav-cta").dataset.langKey="navContact";$(".hero-kicker").dataset.langKey="heroKicker";$(".hero-lede").dataset.langKey="heroLede";
 // Premium typewriter rotation for the hero headline.
