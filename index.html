@@ -702,17 +702,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.con
 })();
 </script>
 
-/* Hero headline: rotating Portuguese messages aligned with VICTORYUS services. */
-(function(){
- const headline=document.getElementById('typedHeadline');
- if(!headline||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const phrases=['fortalece marcas.','gera resultados.','cria experiências.','impulsiona negócios.'];
- let index=0;
- window.setInterval(()=>{
-  index=(index+1)%phrases.length;
-  headline.classList.add('headline-changing');
-  window.setTimeout(()=>{headline.textContent=phrases[index];headline.classList.remove('headline-changing')},220);
- },3300);
-})();
 </body>
 </html>
