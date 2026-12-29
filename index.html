@@ -141,16 +141,17 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// Intro: remove the overlay immediately when the video reaches its end.
+// Intro: let the video finish, then softly reveal the website underneath.
 const intro=$('#introScreen'),introVideo=$('#introMotion');
-let introFinished=false,introFailsafe=null;
+let introFinished=false,introFailsafe=null,introRemoveTimer=null;
 const finishIntro=()=>{
  if(!intro||introFinished)return;
  introFinished=true;
  if(introFailsafe)window.clearTimeout(introFailsafe);
- if(introVideo){introVideo.pause();introVideo.removeAttribute('src');}
- intro.remove();
+ // Keep the final video frame in place while the overlay fades away.
+ intro.classList.add('is-hidden');
  try{sessionStorage.setItem('victoryus-intro-seen','1')}catch(e){}
+ introRemoveTimer=window.setTimeout(()=>{if(intro.isConnected)intro.remove()},950);
 };
 if(intro){
  let seen=false;
