@@ -116,7 +116,7 @@
 </style>
 </head>
 <body>
-<div class="intro-screen" id="introScreen" aria-label="VICTORYUS brand introduction"><video id="introMotion" autoplay muted playsinline preload="auto"><source src="/assets/victoryus_motion_icone.mp4" type="video/mp4"></video><button class="intro-skip" id="skipIntro" type="button">Skip intro ↗</button><span class="intro-progress" aria-hidden="true"></span></div>
+<div class="intro-screen" id="introScreen" aria-label="VICTORYUS brand introduction"><video id="introMotion" autoplay muted playsinline preload="auto"><source src="/assets/victoryus_motion_icone.mp4" type="video/mp4"></video></div>
 <header class="header"><div class="wrap nav"><a class="logo" href="#inicio" aria-label="VICTORYUS home"><img src="/assets/victoryus_branco_transparente_en.png" alt="VICTORYUS"></a><nav class="nav-links" id="navLinks"><a href="#servicos">Services</a><a href="#portfolio">Work</a><a href="#sobre">About</a><a href="#processo">Approach</a><a class="nav-cta" href="#contacto" id="openBooking">Book a call ↗</a></nav><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
 <main id="inicio">
 <section class="hero"><div class="hero-photo" aria-hidden="true"></div><div class="hero-orbit"></div><div class="wrap hero-grid"><div class="hero-copy"><div class="hero-kicker eyebrow">INTERNATIONAL MARKETING AGENCY</div><h1>Make your<br>brand <span>matter.</span></h1><p class="hero-lede">Strategy, creativity and technology for brands ready to grow, stand apart and earn their place in the market.</p><div class="hero-actions"><a class="btn-primary" href="#contacto">Build impact with us <b>↗</b></a><a class="text-link" href="#portfolio">Explore our work</a></div></div><aside class="hero-aside">We turn ambition into positioning, campaigns and digital experiences with purpose and impact.</aside></div><div class="hero-bottom"><span>VICTORYUS / STRATEGY · CREATIVE · GROWTH</span><span>01 — THINK CLEAR. MOVE FORWARD.</span></div></section>
@@ -142,11 +142,21 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
-// One-time brand intro per browser session; fade the entire intro away when playback ends.
+// One-time brand intro per browser session. The overlay fades away automatically at video end.
 const intro=$('#introScreen'),introVideo=$('#introMotion');
 let introFinished=false;
-const finishIntro=()=>{if(!intro||introFinished)return;introFinished=true;intro.classList.add('is-hidden');try{sessionStorage.setItem('victoryus-intro-seen','1')}catch(e){};setTimeout(()=>intro.remove(),950)};
-if(intro){let seen=false;try{seen=sessionStorage.getItem('victoryus-intro-seen')==='1'}catch(e){};if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove()}else{const skip=$('#skipIntro');if(skip)skip.addEventListener('click',finishIntro,{once:true});introVideo.addEventListener('ended',finishIntro,{once:true});introVideo.addEventListener('timeupdate',()=>{if(Number.isFinite(introVideo.duration)&&introVideo.duration>0&&introVideo.currentTime>=introVideo.duration-0.08)finishIntro()});introVideo.addEventListener('error',finishIntro,{once:true});introVideo.play().catch(finishIntro)}}
+const finishIntro=()=>{if(!intro||introFinished)return;introFinished=true;intro.classList.add('is-hidden');try{sessionStorage.setItem('victoryus-intro-seen','1')}catch(e){};window.setTimeout(()=>intro.remove(),1000)};
+if(intro){
+ let seen=false;
+ try{seen=sessionStorage.getItem('victoryus-intro-seen')==='1'}catch(e){}
+ if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove()}
+ else{
+  introVideo.addEventListener('ended',finishIntro,{once:true});
+  introVideo.addEventListener('timeupdate',()=>{if(Number.isFinite(introVideo.duration)&&introVideo.duration>0&&introVideo.currentTime>=introVideo.duration-0.15)finishIntro()});
+  introVideo.addEventListener('error',finishIntro,{once:true});
+  introVideo.play().catch(finishIntro);
+ }
+}
 const menu=$('#menuToggle'),nav=$('#navLinks');
 menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
